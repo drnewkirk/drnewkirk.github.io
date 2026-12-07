@@ -1,0 +1,35 @@
+---
+layout: null
+---
+<!-- Adapted from starter code supplied in GitHub Pages tutorial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Danny Newkirk's computer science portfolio">
+
+    <title>About | Danny Newkirk</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <!-- CS 499 Professional Self-Assessment -->
+        <section id="about">
+            <h1>Danny Newkirk</h1>
+            <h2>Computer Science | IT Systems Support | Software Development</h2>
+            {% include about-content.html %}
+        </section>
+    </main>
+</body>
+</html>

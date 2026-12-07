@@ -1,3 +1,7 @@
+---
+layout: null
+---
+<!-- Adapted from starter code supplied in GitHub Pages tutorial -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,15 +35,7 @@
 
             <h2>Computer Science | IT Systems Support | Software Development</h2>
 
-            <p>
-                My decision to pursue a bachelor's degree in Computer Science at
-                Southern New Hampshire University was largely influenced by my
-                experience working as a Systems Operator in a distribution center.
-                Seeing how programming and automation could improve everyday processes
-                encouraged me to expand my technical abilities beyond traditional IT
-                support and develop a better understanding of the technology I work
-                with.
-            </p>
+            {% include about-self-assess.html part="intro" %}
 
             <div class="about-expandable">
                 <input type="checkbox" id="about-toggle" class="about-toggle"
@@ -47,88 +43,7 @@
                        aria-controls="about-content">
 
                 <div class="about-content" id="about-content">
-                    <p>
-                        Throughout the Computer Science program, I have gained
-                        experience with several programming languages, including Java,
-                        C++, Python, and JavaScript. Beyond learning individual
-                        languages and technologies, my education has changed the way I
-                        approach technical problems. I have developed a better
-                        understanding of software architecture, problem-solving, and the
-                        importance of creating solutions that are reliable, efficient,
-                        and maintainable.
-                    </p>
-
-                    <p>
-                        Collaboration and communication have been important aspects of
-                        both my education and professional development. My coursework in
-                        Software Development Lifecycle helped me understand how
-                        development teams organize their work, establish requirements,
-                        and adapt to changing needs. These concepts relate closely to my
-                        professional experience, where resolving technical issues often
-                        requires working with operational leadership, end users, and
-                        other technical support teams. My education has also
-                        strengthened my ability to communicate technical information
-                        through documentation and presentations while considering the
-                        needs and technical knowledge of my audience.
-                    </p>
-
-                    <p>
-                        Studying data structures and algorithms has taught me to look
-                        beyond whether a program simply works and consider how
-                        effectively it performs. I have learned to evaluate different
-                        approaches to solving problems, recognize the trade-offs
-                        associated with design decisions, and consider how software will
-                        perform as its demands increase. These principles have become an
-                        important part of how I approach software development.
-                    </p>
-
-                    <p>
-                        Software engineering and database development have become
-                        particular areas of interest for me. My coursework in mobile
-                        application development and full-stack development has given me
-                        experience building applications and understanding how their
-                        individual components interact. My experience with software
-                        testing and quality assurance has also reinforced the importance
-                        of testing throughout development rather than treating it as a
-                        final step.
-                    </p>
-
-                    <p>
-                        Security is another area in which my perspective has grown
-                        considerably. My coursework in Software Security, combined with
-                        my professional experience in IT, has reinforced the importance
-                        of protecting information and anticipating potential
-                        vulnerabilities. I have learned to consider security throughout
-                        the development process and recognize that protecting data and
-                        resources is a fundamental responsibility of software
-                        developers.
-                    </p>
-
-                    <p>
-                        The artifacts presented in this portfolio reflect my growth
-                        throughout the Computer Science program. My capstone project
-                        brings together work from CS 360, Mobile Architecture and
-                        Programming, and CS 465, Full Stack Development. By building
-                        upon my original Warehouse Inventory App and applying concepts
-                        developed through the Travlr Getaways project, I was able to
-                        create a more comprehensive inventory management system. The
-                        enhancements demonstrate my abilities in software design and
-                        engineering, algorithms and data structures, and database
-                        development. The accompanying narratives and code review provide
-                        a closer look at my technical accomplishments and the decisions
-                        behind them.
-                    </p>
-
-                    <p>
-                        My goal is to continue building upon my experience in IT and
-                        software development, with a particular interest in systems
-                        integration, automation, and application development. Completing
-                        the Computer Science program has provided me with a stronger
-                        technical foundation and prepared me to pursue opportunities
-                        beyond my current role. This portfolio represents the progress I
-                        have made throughout my education and my ability to apply that
-                        knowledge toward solving practical problems.
-                    </p>
+                    {% include about-self-assess.html part="remaining" %}
                 </div>
 
                 <label for="about-toggle" class="read-more">
@@ -159,7 +74,7 @@
                     with the Computer Science program outcomes.
                 </p>
 
-                <!-- Replace YOUR_VIDEO_URL with the code review video URL -->
+                <!-- TODO: Upload and link code review -->
 
                 <a href="CODE_REVIEW"
                    class="button"
@@ -339,7 +254,7 @@
                     <li>Containerization and deployment</li>
                     <li>Separation of application responsibilities</li>
                 </ul>
-
+                <!-- TODO: Convert enhancement to html and publish -->
                 <div class="project-links">
                     <a href="narratives/software-design.html"
                        class="button">
@@ -387,7 +302,7 @@
                     <li>Performance benchmarking</li>
                     <li>Evaluation of design trade-offs</li>
                 </ul>
-
+                <!-- TODO: Convert enhancement to html and publish -->
                 <div class="project-links">
                     <a href="narratives/algorithms.html"
                        class="button">
@@ -439,7 +354,7 @@
                     <li>Secure password storage</li>
                     <li>Database and API integration</li>
                 </ul>
-
+                <!-- TODO: Convert enhancement to html and publish -->
                 <div class="project-links">
                     <a href="narratives/databases.html"
                        class="button">
