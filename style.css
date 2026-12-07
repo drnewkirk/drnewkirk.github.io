@@ -1,3 +1,4 @@
+
 /* ==========================
    Global Styles
    ========================== */
@@ -10,6 +11,7 @@
     --accent-hover: #67e8f9;
     --text-main: #f1f5f9;
     --text-muted: #b0becf;
+    --text-button: #07111d;
     --border: #164e63;
 }
 
@@ -23,17 +25,18 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background: linear-gradient(
-    135deg,
-    #0b1120 0%,
-    #171329 50%,
-    #0b1120 100%
-  );
-  background-attachment: fixed;
-  color: #e5e7eb;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(
+        135deg,
+        #0b1120 0%,
+        #171329 50%,
+        #0b1120 100%
+    );
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
 }
 
 /* ==========================
@@ -51,9 +54,10 @@ header {
 
 nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 35px;
+    gap: 12px 25px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -90,12 +94,13 @@ section + section {
 }
 
 /* ==========================
-   Headings
+   Headings and Text
    ========================== */
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
     line-height: 1.3;
 }
 
@@ -117,9 +122,42 @@ h3 {
     color: var(--accent);
 }
 
+h4 {
+    font-size: 1.05rem;
+    margin: 18px 0 12px;
+    color: var(--text-main);
+}
+
 p {
     color: var(--text-muted);
     margin: 0 0 18px;
+}
+
+ul {
+    color: var(--text-muted);
+    padding-left: 24px;
+    margin: 0 0 24px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* ==========================
+   Standard Links
+   ========================== */
+
+main a:not(.button) {
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+main a:not(.button):hover,
+main a:not(.button):focus-visible {
+    color: var(--accent-hover);
+    text-decoration: underline;
 }
 
 /* ==========================
@@ -147,22 +185,32 @@ p {
    Projects Section
    ========================== */
 
-#projects > p,
-#projects > p1 {
-    display: block;
+.project-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 25px;
+    margin-bottom: 20px;
     transition:
         border-color 0.25s ease,
         box-shadow 0.25s ease;
 }
 
-#projects > p:hover,
-#projects > p1:hover {
+.project-card:hover {
     border-color: var(--accent);
     box-shadow: 0 0 15px rgba(0, 200, 255, 0.12);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 20px;
+}
+
+#projects > h2:not(:first-child) {
+    margin-top: 40px;
 }
 
 /* ==========================
@@ -202,46 +250,50 @@ p {
 }
 
 /* ==========================
-   Resume Section
+   Buttons
    ========================== */
 
-.button {
-    display: inline-block;
+a.button,
+a.button:link,
+a.button:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--accent);
-    color: #07111d;
+    color: var(--text-button);
     padding: 13px 24px;
     border: 1px solid var(--accent);
     border-radius: 7px;
     text-decoration: none;
+    text-align: center;
+    font-size: 0.95rem;
     font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
     transition:
         background 0.2s ease,
+        border-color 0.2s ease,
         box-shadow 0.2s ease,
         transform 0.2s ease;
 }
 
-.button:hover,
-.button:focus-visible {
+a.button:hover,
+a.button:focus-visible {
     background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--text-button);
+    text-decoration: none;
     box-shadow: 0 0 18px rgba(0, 200, 255, 0.3);
     transform: translateY(-2px);
 }
 
-/* ==========================
-   Contact Section
-   ========================== */
-
-#contact a {
-    color: var(--accent);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-    transition: color 0.2s ease;
+a.button:active {
+    transform: translateY(0);
 }
 
-#contact a:hover,
-#contact a:focus-visible {
-    color: var(--accent-hover);
-    text-decoration: underline;
+a.button:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 4px;
 }
 
 /* ==========================
@@ -250,17 +302,21 @@ p {
 
 @media (max-width: 700px) {
     header {
+        position: static;
         padding: 15px;
     }
 
+    html {
+        scroll-padding-top: 0;
+    }
+
     nav {
-        flex-wrap: wrap;
-        justify-content: center;
         gap: 12px 22px;
     }
 
     section {
         padding: 35px 20px;
+        scroll-margin-top: 0;
     }
 
     h1 {
@@ -274,7 +330,26 @@ p {
     #skills {
         grid-template-columns: 1fr;
     }
+
+    .project-card,
+    .skill-category {
+        padding: 20px;
+    }
+
+    .project-links {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    a.button {
+        max-width: 100%;
+    }
 }
+
+/* ==========================
+   Accessibility
+   ========================== */
 
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -287,5 +362,123 @@ p {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==========================
+   Expandable About Section
+   ========================== */
+
+.about-expandable {
+    position: relative;
+}
+
+/* Visually hide the checkbox */
+.about-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Collapsed content with gradient fade */
+.about-content {
+    max-height: 160px;
+    overflow: hidden;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 45%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 45%,
+        transparent 100%
+    );
+}
+
+/* Expanded content */
+.about-toggle:checked ~ .about-content {
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+/* Read More / Read Less button */
+.read-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: fit-content;
+    margin: 15px auto 0;
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.read-more:hover {
+    background: var(--accent);
+    color: #07111d;
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.2);
+}
+
+.about-toggle:focus-visible ~ .read-more {
+    outline: 2px solid var(--text-main);
+    outline-offset: 4px;
+}
+
+/* Dropdown arrow */
+.read-more::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when expanded */
+.about-toggle:checked ~ .read-more::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+/* Toggle button labels */
+.collapse-label {
+    display: none;
+}
+
+.about-toggle:checked ~ .read-more .expand-label {
+    display: none;
+}
+
+.about-toggle:checked ~ .read-more .collapse-label {
+    display: inline;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .about-content {
+        max-height: 200px;
+    }
+
+    .about-toggle:checked ~ .about-content {
+        max-height: none;
     }
 }
