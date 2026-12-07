@@ -1,0 +1,504 @@
+---
+layout: null
+---
+<!-- Adapted from starter code supplied in GitHub Pages tutorial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Danny Newkirk's computer science portfolio">
+
+    <title>Danny Newkirk | Computer Science Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#code-review">Code Review</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- About Section / CS 499 Professional Self-Assessment -->
+        <section id="about">
+            <h1>Danny Newkirk</h1>
+
+            <h2>Computer Science | IT Systems Support | Software Development</h2>
+
+            {% include about-self-assess.html part="intro" %}
+
+            <div class="about-expandable">
+                <input type="checkbox" id="about-toggle" class="about-toggle"
+                       aria-label="Show full professional self-assessment"
+                       aria-controls="about-content">
+
+                <div class="about-content" id="about-content">
+                    {% include about-self-assess.html part="remaining" %}
+                </div>
+
+                <label for="about-toggle" class="read-more">
+                    <span class="expand-label">Read More</span>
+                    <span class="collapse-label">Read Less</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Code Review Section -->
+        <section id="code-review">
+
+            <article class="project-card">
+                <h3>CS 499 Capstone Code Review</h3>
+
+                <p>
+                    This code review examines the original Warehouse Inventory
+                    App, its existing functionality, areas for improvement,
+                    and the enhancements planned for my Computer Science
+                    capstone project.
+                </p>
+
+                <p>
+                    The review discusses software design and engineering,
+                    algorithms and data structures, database development,
+                    security, and the alignment of the planned enhancements
+                    with the Computer Science program outcomes.
+                </p>
+
+                <!-- TODO: Upload and link code review -->
+
+                <a href="CODE_REVIEW"
+                   class="button"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Watch Code Review
+                </a>
+            </article>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>CS 499 Computer Science Capstone</h2>
+
+            <h3>Warehouse Inventory Management System</h3>
+
+            <p>
+                My capstone project brings together concepts and skills
+                developed through two previous projects completed during
+                my Computer Science program at Southern New Hampshire
+                University. The project combines mobile application
+                development and full-stack development to create a
+                centralized warehouse inventory management system.
+            </p>
+
+            <p>
+                The enhancements demonstrate my growth throughout the
+                program and my ability to apply software engineering,
+                algorithms, database development, and security principles
+                to a practical application.
+            </p>
+
+            <h2>Original Artifacts</h2>
+
+            <article class="project-card">
+                <h3>CS 360 - Mobile Architecture and Programming</h3>
+
+                <h4>Warehouse Inventory App</h4>
+
+                <p>
+                    Originally developed in June 2026, the Warehouse
+                    Inventory App is an Android application built using
+                    Java and SQLite. The application was designed to
+                    assist warehouse employees with tracking inventory,
+                    managing product quantities, and monitoring stock
+                    levels.
+                </p>
+
+                <p>
+                    The original application includes user authentication,
+                    inventory management, local activity logging, and
+                    low-stock notifications. This project serves as the
+                    foundation for the enhanced capstone application.
+                </p>
+
+                <div class="project-links">
+                    <a href="https://github.com/drnewkirk/CS360-Warehouse-Inventory-App"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Original Repository
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <h3>CS 465 - Full Stack Development</h3>
+
+                <h4>Travlr Getaways</h4>
+
+                <p>
+                    Travlr Getaways is a full-stack web application
+                    developed as part of my CS 465 coursework. The
+                    project introduced me to building applications
+                    that integrate frontend interfaces, backend
+                    services, and centralized databases.
+                </p>
+
+                <p>
+                    Through this project, I gained experience with
+                    Node.js, Express, Angular, MongoDB, REST APIs,
+                    and application authentication. The concepts
+                    and techniques developed through this coursework
+                    contributed to the architecture of my enhanced
+                    warehouse inventory management system.
+                </p>
+
+                <div class="project-links">
+                    <a href="https://github.com/drnewkirk/CS465-FullStackDevelopment"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Original Repository
+                    </a>
+                </div>
+            </article>
+
+            <h2>Enhanced Artifact</h2>
+
+            <article class="project-card">
+                <h3>CS 499 - Computer Science Capstone Project</h3>
+
+                <h4>Warehouse Inventory Management System</h4>
+
+                <p>
+                    The enhanced Warehouse Inventory Management System
+                    builds upon my previous work in mobile application
+                    development and full-stack development.
+                </p>
+
+                <p>
+                    The original standalone Android application has
+                    been expanded into a centralized inventory
+                    management system supported by a Node.js and
+                    Express REST API, MongoDB, and Docker Compose.
+                </p>
+
+                <p>
+                    Additional enhancements include improved inventory
+                    search functionality, database indexing and
+                    validation, centralized user authentication,
+                    password hashing, and server-side permission
+                    enforcement.
+                </p>
+
+                <p>
+                    This project demonstrates my ability to integrate
+                    concepts from multiple areas of computer science
+                    into a cohesive application designed to solve
+                    a practical problem.
+                </p>
+
+                <div class="project-links">
+                    <a href="https://github.com/drnewkirk/CS499-Computer-Science-Capstone-Project"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Enhanced Repository
+                    </a>
+                </div>
+            </article>
+
+            <!-- Enhancement Narratives -->
+            <h2>Capstone Enhancements</h2>
+
+            <!-- Enhancement One -->
+            <article class="project-card"
+                     id="software-design">
+
+                <h3>Enhancement One: Software Design and Engineering</h3>
+
+                <p>
+                    The first enhancement focused on expanding the
+                    original Android application beyond its local
+                    architecture by incorporating concepts developed
+                    through my full-stack development coursework.
+                </p>
+
+                <p>
+                    A REST API was developed using Node.js and Express,
+                    allowing the Android application to communicate
+                    with a centralized backend through Retrofit and
+                    Gson. Docker Compose was also introduced to
+                    simplify deployment and management of the
+                    backend services.
+                </p>
+
+                <h4>Skills Demonstrated</h4>
+
+                <ul>
+                    <li>Software architecture and design</li>
+                    <li>REST API development</li>
+                    <li>Client-server communication</li>
+                    <li>Android application development</li>
+                    <li>Containerization and deployment</li>
+                    <li>Separation of application responsibilities</li>
+                </ul>
+                <!-- TODO: Convert enhancement to html and publish -->
+                <div class="project-links">
+                    <a href="narratives/software-design.html"
+                       class="button">
+                        Read Enhancement Narrative
+                    </a>
+                </div>
+            </article>
+
+            <!-- Enhancement Two -->
+            <article class="project-card"
+                     id="algorithms">
+
+                <h3>Enhancement Two: Algorithms and Data Structures</h3>
+
+                <p>
+                    The second enhancement introduced inventory search
+                    functionality and evaluated different approaches
+                    to searching inventory records.
+                </p>
+
+                <p>
+                    A basic linear search implementation was developed
+                    as a baseline and compared against a preprocessed
+                    search index that reduces repeated string
+                    processing during searches.
+                </p>
+
+                <p>
+                    Automated tests and performance benchmarks were
+                    conducted using datasets ranging from 100 to
+                    50,000 inventory records. Both implementations
+                    maintain O(n) search complexity, but the indexed
+                    approach demonstrated measurable performance
+                    improvements.
+                </p>
+
+                <h4>Skills Demonstrated</h4>
+
+                <ul>
+                    <li>Algorithm design and evaluation</li>
+                    <li>Data structure implementation</li>
+                    <li>Time and space complexity analysis</li>
+                    <li>Performance optimization</li>
+                    <li>Automated unit testing</li>
+                    <li>Performance benchmarking</li>
+                    <li>Evaluation of design trade-offs</li>
+                </ul>
+                <!-- TODO: Convert enhancement to html and publish -->
+                <div class="project-links">
+                    <a href="narratives/algorithms.html"
+                       class="button">
+                        Read Enhancement Narrative
+                    </a>
+                </div>
+            </article>
+
+            <!-- Enhancement Three -->
+            <article class="project-card"
+                     id="databases">
+
+                <h3>Enhancement Three: Databases</h3>
+
+                <p>
+                    The third enhancement focused on improving database
+                    architecture, data integrity, and security by
+                    migrating inventory and user data from the original
+                    local SQLite database to a centralized MongoDB
+                    database.
+                </p>
+
+                <p>
+                    Database improvements include a unique index on
+                    inventory identifiers, schema validation, quantity
+                    validation, duplicate identifier handling, and a
+                    dedicated counters collection for centralized
+                    sequential ID generation.
+                </p>
+
+                <p>
+                    Security was improved through bcrypt password
+                    hashing, JSON Web Token authentication, session
+                    management, and server-side permission enforcement.
+                    These changes help protect application data while
+                    providing a more reliable foundation for centralized
+                    inventory management.
+                </p>
+
+                <h4>Skills Demonstrated</h4>
+
+                <ul>
+                    <li>MongoDB database development</li>
+                    <li>Database migration</li>
+                    <li>Database indexing and optimization</li>
+                    <li>Schema design and validation</li>
+                    <li>Data integrity and consistency</li>
+                    <li>Authentication and authorization</li>
+                    <li>Secure password storage</li>
+                    <li>Database and API integration</li>
+                </ul>
+                <!-- TODO: Convert enhancement to html and publish -->
+                <div class="project-links">
+                    <a href="narratives/databases.html"
+                       class="button">
+                        Read Enhancement Narrative
+                    </a>
+                </div>
+            </article>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+
+            <div class="skill-category">
+                <h3>Programming Languages</h3>
+
+                <p>
+                    Java, C++, Python, JavaScript
+                </p>
+            </div>
+
+            <div class="skill-category">
+                <h3>Web Development</h3>
+
+                <p>
+                    Angular, Node.js, Express, HTML, CSS, REST APIs
+                </p>
+            </div>
+
+            <div class="skill-category">
+                <h3>Databases and Data Management</h3>
+
+                <p>
+                    MongoDB, SQL, SQLite, database indexing,
+                    schema validation, and data integrity
+                </p>
+            </div>
+
+            <div class="skill-category">
+                <h3>Software Engineering</h3>
+
+                <p>
+                    Object-oriented programming, software design,
+                    debugging, unit testing, application architecture,
+                    and version control
+                </p>
+            </div>
+
+            <div class="skill-category">
+                <h3>IT Systems Support</h3>
+
+                <p>
+                    Troubleshooting, systems operations, hardware
+                    support, technical reporting, and operational
+                    problem-solving
+                </p>
+            </div>
+
+            <div class="skill-category">
+                <h3>Software Security</h3>
+
+                <p>
+                    Authentication, authorization, password hashing,
+                    JWT, input validation, and secure software practices
+                </p>
+            </div>
+
+            <div class="skill-category">
+                <h3>Development Tools and Platforms</h3>
+
+                <p>
+                    Git, GitHub, Docker, Docker Compose, Linux,
+                    Android Studio, IntelliJ IDEA, and Visual Studio Code
+                </p>
+            </div>
+
+            <div class="skill-category">
+                <h3>Algorithms and Data Structures</h3>
+
+                <p>
+                    Algorithm design, search optimization, data
+                    structures, complexity analysis, automated
+                    testing, and performance benchmarking
+                </p>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume">
+            <h2>Resume</h2>
+
+            <p>
+                My professional background includes IT systems support,
+                troubleshooting, and technology operations, along with
+                software development experience gained through academic
+                and personal projects.
+            </p>
+
+            <p>
+                Download my resume to learn more about my professional
+                experience, education, and technical skills.
+            </p>
+
+            <a href="Resume2026.pdf"
+               class="button"
+               target="_blank"
+               rel="noopener noreferrer">
+                View Resume (PDF)
+            </a>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact</h2>
+
+            <p>
+                I'm interested in opportunities where I can apply my
+                technical experience, continue developing my software
+                engineering skills, and contribute to useful projects.
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:d.r.newkirk@gmail.com">
+                    d.r.newkirk@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/d-newkirk/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    linkedin.com/in/d-newkirk
+                </a>
+            </p>
+
+            <p>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/drnewkirk"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View My GitHub
+                </a>
+            </p>
+        </section>
+
+    </main>
+</body>
+</html>
