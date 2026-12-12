@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms and Data Structures | Danny Newkirk</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="software-design.html">Software Design</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="databases.html">Databases</a>
+        </nav>
+    </header>
+    <main>
+        <section class="narrative">
+            <h1>CS 499 Milestone Three</h1>
+            <p class="subtitle">Algorithms and Data Structures | Warehouse Inventory Management System</p>
+            <h2>Artifact Description</h2>
+            <p>The artifact I selected for all of my enhancements is my Warehouse Inventory Management System, originally developed for SNHU&#x27;s CS 360 course. The application was built for Android using Java and SQLite, with the goal of helping warehouse employees manage inventory. Users can view inventory items, add new items, adjust quantities, view item details, and delete items. The original application also included user login functionality, local activity logging, and low-stock notifications.</p>
+            <p>For this milestone, I focused on improving the application&#x27;s inventory search functionality. The original implementation used a linear search that examined inventory records individually and compared the search query against item names and descriptions. While this approach worked correctly, I wanted to explore ways to make searching more efficient as the inventory grew.</p>
+            <h2>Justification for Including the Artifact</h2>
+            <p>I selected this project because it gave me an opportunity to expand an application I had already developed by adding a capability that was not part of the original version. The original inventory application did not include a search feature. For this enhancement, I wanted to add useful search functionality and use the process to apply algorithmic principles to a practical problem.</p>
+            <p>I first implemented inventory searching with a linear search that examines inventory records individually and compares the query against item names and descriptions. I then created a separate InventorySearchIndex class to provide an alternative approach that could be evaluated against that initial implementation. The indexed implementation pre-computes lowercase versions of item names and descriptions when the index is constructed. This avoids repeatedly converting those strings during each search. Both implementations support partial matches, case-insensitive comparisons, and searches against item names and descriptions. They also account for empty queries, null inventory lists, and null entries.</p>
+            <p>I integrated the indexed search into MainActivity.java so the application could use it when filtering inventory. The index is rebuilt whenever fresh inventory data is loaded from the API. This is important because an index based on outdated inventory information could return incorrect results after items are added, removed, or modified.</p>
+            <p>I also created unit tests for both implementations and a custom benchmark to compare their performance. The benchmark used warmup runs, repeated measurements, and median execution times to help account for variations between runs.</p>
+            <p>The benchmark showed that the indexed implementation was faster than the linear implementation at every tested inventory size. At 100 records, the indexed search was approximately 3.6 times faster. At 1,000 records, it was approximately 6 times faster. The largest relative improvement occurred at 10,000 records, where the indexed implementation was approximately 11 times faster. At 50,000 records, it remained approximately 5 times faster.</p>
+            <p>Both methods perform an O(n) search because they examine the inventory entries to identify every matching record. The improvement comes from reducing repeated string-processing work rather than reducing the number of records examined. The index also introduces additional memory usage and an initial construction cost. These trade-offs are important considerations when deciding whether the approach is appropriate for a particular application.</p>
+            <h2>Course Outcomes</h2>
+            <p>This enhancement primarily demonstrates Outcome Three, which focuses on applying algorithmic principles to solve problems while evaluating the trade-offs involved in design decisions. Having previously completed CS 300, Data Structures and Algorithms: Analysis and Design, I already had a foundation in algorithmic concepts and evaluating their efficiency. This project gave me an opportunity to apply that knowledge to an application I had developed myself. By developing an indexed search alongside the linear approach, I was able to compare two solutions to the same problem and evaluate their performance using actual test results. This reinforced what I had learned in CS 300 while giving me a better understanding of how preprocessing and additional memory usage can improve search efficiency as inventory data grows.</p>
+            <p>This enhancement also provided an opportunity to make progress toward Outcome Two, which focuses on professional communication. Documenting the implementation, explaining the benchmark results, and discussing the trade-offs between the two approaches helped me practice communicating technical information clearly. I wanted to be able to explain not just what I changed, but why I made those decisions and what the results showed.</p>
+            <p>Outcome Four was also addressed through the tools and techniques used throughout this enhancement. I worked with Java, Android development tools, and JUnit to implement and test the new search functionality. Creating a benchmark to evaluate the two approaches gave me additional experience using development tools to measure and improve an existing software solution.</p>
+            <h2>Reflection on the Enhancement Process</h2>
+            <p>One thing this enhancement reinforced for me was that improving an algorithm does not always mean changing its Big O complexity. Having studied algorithm analysis in CS 300, I understood that complexity describes how an algorithm scales as its input grows. This project gave me an opportunity to see how those concepts apply to an actual application. Although the indexed implementation still examines every entry, its advantage comes from performing some of the work ahead of time rather than repeating it during every search.</p>
+            <p>An additional takeaway was the importance of testing behavior before making performance claims. During development, I encountered a test that returned more matching records than I initially expected. The issue was not with the algorithm. One inventory item matched the query through its description even though its name did not contain the search term. This reinforced the importance of understanding the expected behavior of an algorithm and writing tests that account for all of its requirements.</p>
+            <p>Integrating the index into the Android application introduced another consideration. Because the index stores pre-computed searchable text, it needs to be rebuilt when inventory data changes. I incorporated this into the inventory refresh process so that searches continue to reflect the latest information returned by the API.</p>
+            <p>The final unit test run completed with 17 tests, zero failures, and zero skipped tests. I also tested the updated application and confirmed that searching worked correctly after integration.</p>
+            <p>This enhancement helped to build on my existing understanding of how algorithm design involves more than choosing the fastest-looking solution. It requires considering the application&#x27;s actual needs, how frequently an operation is performed, the amount of data being processed, and the resources required to support an improvement.</p>
+            <div class="project-links">
+                <a class="button" href="../index.html#projects">Back to Portfolio</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

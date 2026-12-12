@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Databases | Danny Newkirk</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="software-design.html">Software Design</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="databases.html">Databases</a>
+        </nav>
+    </header>
+    <main>
+        <section class="narrative">
+            <h1>CS 499 Milestone Four: Enhancement Three, Databases</h1>
+            <p class="subtitle">Databases | Warehouse Inventory Management System</p>
+            <h2>Artifact Description</h2>
+            <p>The artifact I selected for this enhancement is my Warehouse Inventory Management System, originally developed for SNHU&#x27;s CS 360 Mobile Architecture and Programming course. The application was designed to help warehouse employees view inventory, add items, adjust quantities, and monitor stock levels through an Android application. The original version relied on a local SQLite database to store inventory information and user credentials.</p>
+            <p>For this enhancement, I expanded the application beyond its original local database design. I introduced a centralized MongoDB database connected through a Node.js and Express REST API. The Android application now communicates with the backend instead of relying on SQLite for its inventory records and user authentication. The application continues to use SQLite for its local activity logs, but these will be migrated over in the final version.</p>
+            <h2>Justification</h2>
+            <p>I selected this artifact because it gave me an opportunity to take an application I had already developed and improve its database architecture in a meaningful way. The original application worked as a local inventory management tool, but its reliance on a database stored directly on the device limited its ability to support a more centralized system. Moving inventory storage to MongoDB allowed me to build on the original application while introducing technologies and database practices that are more representative of a backend-supported application.</p>
+            <p>One of the major improvements was separating the database from the Android application. I developed a REST API using Node.js and Express to handle communication between the application and MongoDB. This created a controlled access point for retrieving and modifying inventory records. I also used Docker Compose to run the backend and MongoDB services together, with persistent database storage.</p>
+            <p>Beyond migrating the inventory data, I improved how the database protects the integrity of that information. I added a unique index to the inventory ID field to prevent duplicate identifiers. I also implemented MongoDB schema validation to enforce required fields, appropriate data types, and acceptable values. For example, inventory quantities must be valid nonnegative integers, preventing records from being created or updated with negative quantities. I also improved handling of optional description fields and added duplicate-ID handling to the application.</p>
+            <p>The existing inventory ID generation process was retained using a separate counters collection. This allows the application to generate sequential inventory identifiers while keeping those values separate from the inventory records themselves. These changes helped me understand that database design involves more than storing information. It also requires establishing rules that protect the consistency and reliability of that information.</p>
+            <p>I expanded the database functionality to include user accounts in MongoDB as well. Passwords are hashed using bcrypt rather than being stored as plain text. I implemented JWT authentication so the backend can verify a user&#x27;s identity before allowing access to protected inventory endpoints. The API also enforces permissions for administrative operations, including restricting inventory deletion to administrators.</p>
+            <p>The Android application was updated to authenticate through the backend and retain the returned JWT for subsequent API requests. I also implemented session restoration, logout, and handling for invalid or expired authentication tokens. Together, these changes demonstrate improvements in database integrity, centralized data management, and application security.</p>
+            <h2>Course Outcomes</h2>
+            <p>I believe this enhancement demonstrates progress toward several of the planned course outcomes, particularly the outcome involving the use of well-founded techniques, skills, and tools to implement computing solutions that deliver value. Moving from a device-based database to a centralized MongoDB implementation required me to consider how data is stored, accessed, validated, and protected beyond the boundaries of a single Android application.</p>
+            <p>The database validation and indexing improvements were especially important to this outcome. Adding a unique index and schema validation helped move responsibility for data integrity closer to the database itself. Rather than relying entirely on the Android application to prevent invalid information, the database now enforces important rules regardless of where a request originates. Testing duplicate identifiers and invalid quantities helped demonstrate that these protections work as intended.</p>
+            <p>The enhancement also supports the security outcome. Implementing password hashing, JWT authentication, and API-level permission checks helped me better understand that protecting data involves more than securing the database itself. The application, API, and database all have responsibilities in maintaining the security and integrity of information.</p>
+            <p>My original plan focused on introducing a centralized database, creating an API-based data access layer, and improving data integrity. I retained those goals but expanded the work to include centralized user authentication and role-based API access. I also chose MongoDB instead of PostgreSQL as the centralized database. This allowed me to work with a document-oriented database while maintaining a clear separation between the Android application and the data layer.</p>
+            <p>The activity logs are still stored locally in SQLite at this stage. Migrating their creation and retrieval to a separate MongoDB collection remains part of the work planned before final submission. Keeping the logs separate from inventory records will also preserve activity history when an inventory item is deleted.</p>
+            <h2>Reflection on the Enhancement Process</h2>
+            <p>One of the biggest things I learned during this enhancement was how much database architecture affects the overall design of an application. When I originally developed the inventory application, SQLite was a practical choice because it allowed the application to operate independently on a device. As I expanded the project, I realized that moving to a centralized database involved more than changing where records were stored. I needed to establish a backend service, define how the application would communicate with it, and make sure that access to the data was controlled.</p>
+            <p>I also gained a better understanding of database integrity. Adding unique indexes and schema validation made me think more carefully about what information should be accepted by the database. Previously, much of the validation responsibility was handled by the application. By moving important rules into MongoDB, I made the system more dependable because invalid records can be rejected even when requests come from outside the Android interface. Working through duplicate identifiers, quantity validation, and optional fields helped me understand how database constraints support the reliability of an application.</p>
+            <p>Authentication was another area where I gained a better understanding of security. The original application handled login locally, but moving authentication to the backend required a different approach. I learned how password hashing and JWTs work together to verify users and maintain authenticated sessions. I also learned the importance of enforcing permissions at the API level instead of trusting the client application to restrict access.</p>
+            <p>Docker Compose was another useful part of the process. It gave me a consistent way to run the API and MongoDB together and helped me understand how application services depend on one another. I also had to consider persistence when configuring the containers so that restarting the services would not erase the database or the signing secret used for authentication.</p>
+            <p>One challenge was integrating the new backend authentication with the existing Android application without disrupting its original functionality. After implementing JWT authentication, the inventory API began returning unauthorized responses because the Android application was not yet attaching the token to its requests. Resolving that issue helped me understand how authentication must be carried through the entire application rather than handled only at login.</p>
+            <p>This enhancement gave me practical experience with database architecture, data validation, indexing, backend communication, authentication, and application security. More importantly, it changed how I approach application development. I now consider how data will be shared, validated, protected, and maintained as part of the original design rather than treating the database as something that exists only to support the user interface.</p>
+            <div class="project-links">
+                <a class="button" href="../index.html#projects">Back to Portfolio</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

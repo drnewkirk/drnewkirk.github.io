@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Design and Engineering | Danny Newkirk</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="software-design.html">Software Design</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="databases.html">Databases</a>
+        </nav>
+    </header>
+    <main>
+        <section class="narrative">
+            <h1>CS 499 Milestone Two</h1>
+            <p class="subtitle">Software Design and Engineering | Warehouse Inventory Management System</p>
+            <h2>Artifact Description</h2>
+            <p>The artifact I selected for this enhancement is my Warehouse Inventory Management System, originally developed for SNHU&#x27;s CS 360 course. The application was built for Android using Java and SQLite, with the goal of helping warehouse employees manage inventory. Users can view inventory items, add new items, adjust quantities, view item details, and delete items. The original application also included user login functionality, local activity logging, and low-stock notifications.</p>
+            <p>For this milestone, I focused on improving the application&#x27;s software design and engineering by moving its inventory data operations away from a locally managed SQLite database and into a centralized backend. I developed a REST API using Node.js and Express, connected it to a MongoDB database, and used Docker Compose to simplify the backend environment. The Android application now communicates with the API through Retrofit and receives inventory data in JSON format.</p>
+            <h2>Justification for Including the Artifact</h2>
+            <p>I selected this project because it gave me an opportunity to take an application I had already developed and improve its architecture using skills I gained throughout the Computer Science program. Rather than creating something entirely new, I wanted to demonstrate how an existing application could be expanded and improved by applying newer concepts and technologies.</p>
+            <p>My experience in CS 465, Full Stack Development, played a significant role in shaping the direction of this enhancement. That course introduced me to the benefits of separating an application&#x27;s frontend from its backend and using a REST API to handle communication between the two. Working through the Travlr Getaways project gave me practical experience with how a backend service can manage data independently of the application that consumes it. I wanted to apply those same concepts to my inventory application. Instead of having the Android application handle inventory operations directly through a local database, I moved those operations to a Node.js and Express API backed by MongoDB. This allowed me to apply what I learned in CS 465 to an earlier project while making the inventory application more flexible and easier to expand.</p>
+            <p>The original CS 360 project also provided a useful foundation for making this transition. Its existing organization and separation between the user interface, data models, and database operations meant that much of the application did not need to be rebuilt. The original code was already laying the groundwork for this type of enhancement. I was able to preserve much of the existing interface and functionality while replacing the local inventory database operations with API requests. Much of the migration involved redirecting existing functionality to the new backend rather than redesigning the entire application from scratch.</p>
+            <p>The enhancement included implementing API endpoints for  creating, retrieving, updating, and deleting inventory records. I also updated the Android application to use Retrofit for communicating with those endpoints. The main inventory screen, item creation process, and item detail screen now use the backend for inventory operations. The application still uses SQLite for its local activity logs for now, but I plan on migrating this data over in the coming weeks.</p>
+            <p>This work demonstrates my ability to work with multiple technologies and connect them into a functioning application. It also demonstrates an understanding of RESTful services, database integration, JSON serialization, asynchronous communication, and separation of concerns. Moving inventory operations into a dedicated backend creates a more maintainable architecture and provides a foundation for future improvements, including centralized activity logging, authentication, and role-based access control.</p>
+            <h2>Implementation Details</h2>
+            <p>The enhancement involved changes to both the existing Android application and the addition of a separate backend project. Rather than replacing the original application, I modified its existing components to communicate with the new API and introduced several new files to handle backend communication.</p>
+            <h3>New backend files</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Implementation details table">
+                <table>
+                    <thead><tr><th scope="col">File</th><th scope="col">Purpose</th></tr></thead>
+                    <tbody><tr><td>server.js</td><td>Configures and starts the Express server, mounts the inventory routes, and provides a health-check endpoint.</td></tr>
+                    <tr><td>routes/inventory.js</td><td>Defines the REST API routes for retrieving, creating, updating, and deleting inventory items.</td></tr>
+                    <tr><td>inventoryController.js</td><td>Handles incoming API requests, validates submitted information, and returns appropriate responses.</td></tr>
+                    <tr><td>inventoryModel.js</td><td>Handles MongoDB inventory operations, including generating sequential inventory IDs and accessing the inventory collection.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The backend also includes a Docker Compose configuration to manage the MongoDB environment and simplify starting the services.</p>
+            <h3>New Android files</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Implementation details table">
+                <table>
+                    <thead><tr><th scope="col">File</th><th scope="col">Purpose</th></tr></thead>
+                    <tbody><tr><td>network/ApiClient.java</td><td>Configures the Retrofit client and establishes the base URL used to communicate with the backend.</td></tr>
+                    <tr><td>network/InventoryApiService.java</td><td>Defines the API endpoints and HTTP methods available to the Android application.</td></tr>
+                    <tr><td>data/InventoryRepository.java</td><td>Provides a centralized location for the Android application to perform inventory operations through the API.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Modified Android files</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Implementation details table">
+                <table>
+                    <thead><tr><th scope="col">File</th><th scope="col">Changes</th></tr></thead>
+                    <tbody><tr><td>MainActivity.java</td><td>Replaced local inventory database operations with API requests for retrieving inventory, adjusting quantities, and deleting items.</td></tr>
+                    <tr><td>AddItemActivity.java</td><td>Updated the item creation process to submit new inventory records through the API.</td></tr>
+                    <tr><td>ItemDetailActivity.java</td><td>Migrated quantity adjustments and item deletion to the backend API.</td></tr>
+                    <tr><td>build.gradle</td><td>Added Retrofit and Gson converter dependencies to support HTTP communication and JSON serialization.</td></tr>
+                    <tr><td>AndroidManifest.xml</td><td>Updated network permissions and development network configuration to allow communication with the local backend over HTTP.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The original InventoryItem.java model was retained, allowing the application to continue using its existing inventory object structure while receiving data from MongoDB through the API. The local SQLite database was also retained for activity logging, meaning that this enhancement did not completely eliminate the original database implementation. But will be be removed in next iteration.</p>
+            <h2>Result of the Changes</h2>
+            <p>These changes moved the responsibility for inventory data management from the Android application to a dedicated backend service. The Android application now communicates with the backend using standard HTTP requests, while the Express API handles validation and database operations. This separation makes it possible for other applications or services to use the same inventory data without needing their own separate inventory database.</p>
+            <p>All four primary inventory operations were tested successfully through the Android application after the migration. Existing functionality, including inventory adjustments, and CRUD implementation.</p>
+            <h2>Course Outcomes</h2>
+            <p>The outcome most directly demonstrated by this enhancement is Outcome Four: Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals. Moving the inventory application&#x27;s data operations to a centralized REST API backed by MongoDB demonstrates this outcome. These changes provide practical value by moving inventory data management out of the individual Android application and into a backend service. This creates a foundation for multiple clients to access the same inventory data and makes the application easier to maintain and expand. The technologies and architecture were selected to address the needs of the application rather than simply adding features without a clear purpose.</p>
+            <p>The enhancement also required some consideration of Outcome Five: Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy, and enhance security of data and resources. The backend includes basic input validation, and moving data operations to a dedicated service creates an opportunity to address security at the API and database levels. However, I recognize that a separate backend does not automatically make an application secure. Authentication, authorization, secure configuration, and a broader review of the code for potential vulnerabilities still need major attention. I consider this an area of ongoing improvement rather than a completed outcome.</p>
+            <p>The remaining outcomes will be addressed through the other planned enhancements. This milestone represents progress toward the final course outcomes. The remaining enhancements will provide additional opportunities to demonstrate the other outcomes and build a complete portfolio.</p>
+            <h2>Reflection on the Enhancement Process</h2>
+            <p>In the original version, the Android application handled inventory operations through SQLite. Moving those operations to an API required me to think differently about how the application handled data. Instead of directly reading and writing database records, the Android application now sends requests to a server, waits for responses, and processes the returned data.</p>
+            <p>My experience in CS 465 made this transition easier because I had already worked with many of these concepts in a full-stack development environment. I was able to draw on that experience when designing the API and deciding how the Android application should communicate with it. The Travlr Getaways project helped me understand the relationship between a frontend application, backend services, and a database. Applying those concepts to my inventory application helped reinforce what I had learned and gave me an opportunity to use that knowledge in a different type of project.</p>
+            <p>I was also pleasantly surprised by how much the original code helped simplify the migration. Because the original application already had its inventory operations organized into recognizable functions and components, I could work through the migration one feature at a time. I did not have to replace the entire application or start over. Instead, I was able to preserve much of the existing interface and functionality while changing where the data came from and how it was updated. This reinforced the importance of having a maintainable foundation and designing software in a way that allows individual components to be changed without affecting the entire application.</p>
+            <p>There were challenges along the way though. Getting the Android emulator to communicate with the backend required some troubleshooting, particularly because the emulator uses a different network address to reach services running on the host machine. I also had to account for the differences between working with a local database and communicating with a remote service asynchronously. Testing each operation individually helped identify problems and made it easier to verify that the application was correctly communicating with the API.</p>
+            <div class="project-links">
+                <a class="button" href="../index.html#projects">Back to Portfolio</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
