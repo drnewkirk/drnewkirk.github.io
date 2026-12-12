@@ -210,6 +210,50 @@ a.button:hover, a.button:focus-visible {
 a.button:active { transform: translateY(0); }
 a.button:focus-visible { outline: 2px solid var(--text-main); outline-offset: 4px; }
 
+/* Enhancement Narrative Pages */
+.narrative h2 {
+    margin-top: 36px;
+}
+
+.narrative h3 {
+    margin-top: 24px;
+}
+
+.narrative .subtitle {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+/* Narrative Tables */
+.table-scroll {
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.narrative table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-muted);
+    background: var(--bg-card);
+}
+
+.narrative th,
+.narrative td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.narrative th {
+    color: var(--accent);
+}
+
+.narrative td:first-child {
+    font-family: monospace;
+}
+
 /* Responsive Layout */
 @media (max-width: 700px) {
     header { position: static; padding: 15px; }
