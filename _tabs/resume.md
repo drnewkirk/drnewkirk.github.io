@@ -34,7 +34,7 @@ Palestine, Texas | October 2021 – Present
 
 ### Bachelor of Science in Computer Science
 Southern New Hampshire University  
-Januray 2027
+January 2027
 
 ### Associate of Science in Information Technology
 Southern New Hampshire University  
