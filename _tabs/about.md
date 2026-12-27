@@ -4,7 +4,6 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-# About Me
 
 I'm Danny Newkirk, an IT systems professional and software developer based in Palestine, Texas. My background combines hands-on experience supporting enterprise technology with a strong interest in software engineering, systems integration, and automation.
 
