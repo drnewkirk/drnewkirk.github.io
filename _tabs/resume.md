@@ -14,7 +14,7 @@ software development, hardware support, and operational process improvement.
 Combines hands-on technical experience with a background in computer science
 and information technology.
 
-[Download Resume (PDF)]({{ '/assets/pdf/Resume2026.pdf' | relative_url }})
+[Download Resume (PDF)]({{ '/assets/pdf/Danny_Newkirk_Resume.pdf' | relative_url }})
 
 ## Professional Experience
 
