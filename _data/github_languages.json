@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Java",
+    "percent": 49.8,
+    "length": 49.808768,
+    "offset": -0.0,
+    "color": "#b07219"
+  },
+  {
+    "name": "JavaScript",
+    "percent": 25.1,
+    "length": 25.110935,
+    "offset": -49.808768,
+    "color": "#f1e05a"
+  },
+  {
+    "name": "TypeScript",
+    "percent": 7.7,
+    "length": 7.674062,
+    "offset": -74.919703,
+    "color": "#3178c6"
+  },
+  {
+    "name": "Handlebars",
+    "percent": 5.9,
+    "length": 5.93229,
+    "offset": -82.593765,
+    "color": "#64748b"
+  },
+  {
+    "name": "CSS",
+    "percent": 5.8,
+    "length": 5.841397,
+    "offset": -88.526055,
+    "color": "#663399"
+  },
+  {
+    "name": "HTML",
+    "percent": 4.6,
+    "length": 4.647024,
+    "offset": -94.367452,
+    "color": "#e34c26"
+  },
+  {
+    "name": "Shell",
+    "percent": 0.8,
+    "length": 0.802972,
+    "offset": -99.014476,
+    "color": "#89e051"
+  },
+  {
+    "name": "Ruby",
+    "percent": 0.2,
+    "length": 0.152935,
+    "offset": -99.817448,
+    "color": "#701516"
+  },
+  {
+    "name": "Dockerfile",
+    "percent": 0.0,
+    "length": 0.029617,
+    "offset": -99.970383,
+    "color": "#64748b"
+  }
+]
